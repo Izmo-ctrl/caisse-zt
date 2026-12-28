@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#17324D">
+<title>Caisse ZT</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icone-192.png">
+<style>
+html,body{margin:0;height:100%;background:#17324D;overflow:hidden;font:400 17px/1.45 system-ui,Roboto,sans-serif}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#F1F4F8}
+#att{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px;box-sizing:border-box;background:#17324D;color:#fff;text-align:center}
+#att img{width:96px;height:96px;border-radius:22px}#att p{margin:0;max-width:340px}
+#aide{display:flex;flex-direction:column;gap:12px;width:100%;max-width:340px}[hidden]{display:none!important}
+a,button{display:block;box-sizing:border-box;width:100%;min-height:52px;padding:14px;border-radius:14px;border:0;background:#F2B632;color:#14202B;font:600 17px/1.4 system-ui,Roboto,sans-serif;text-decoration:none}
+button{background:transparent;color:#fff;border:1px solid #6F8BA5}
+</style>
+</head>
+<body>
+<iframe id="app" title="Caisse ZT" allow="clipboard-write"></iframe>
+<div id="att" role="status"><img src="icone-192.png" alt=""><p id="txt">Ouverture de la caisse…</p>
+<div id="aide" hidden><a id="lien" target="_blank" rel="noopener">Se connecter à Google</a><button id="re">Réessayer</button></div></div>
+<script>
+// Cette page n'affiche que la caisse : elle ne contient et n'enregistre aucun chiffre.
+const APP='https://script.google.com/macros/s/AKfycbzgt1bfvWR1LxU60UcrQkBxaQD-VRPUJuiR4jiNsD8F3v-HY-onpcAlKjkZlY0o8ym8/exec';
+const $=i=>document.getElementById(i);let t;
+function ouvrir(){$('att').hidden=false;$('aide').hidden=true;$('txt').textContent='Ouverture de la caisse…';$('app').src=APP;clearTimeout(t);
+ t=setTimeout(()=>{$('txt').textContent="La caisse ne s'affiche pas. Connecte-toi à Google avec ton compte de caisse, puis reviens ici et touche Réessayer.";$('aide').hidden=false},15000)}
+// La caisse prévient quand elle est prête
+addEventListener('message',e=>{if(e.data==='zt-prete'&&/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin)){clearTimeout(t);$('att').hidden=true}});
+$('lien').href=APP;$('re').onclick=ouvrir;ouvrir();
+</script>
+</body>
+</html>
